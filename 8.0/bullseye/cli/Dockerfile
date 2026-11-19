@@ -9,8 +9,8 @@ ARG SOURCE_REVISION=unknown
 ARG BUILD_JOBS=2
 LABEL org.opencontainers.image.source="https://github.com/EffectiveSloth/patched-php" \
       org.opencontainers.image.revision="${SOURCE_REVISION}" \
-      io.patched-php.patch.ref="82f8f31b16a035c1b67cc253e79f7cc288f4cc20" \
-      io.patched-php.patch.sha256="534478c973cef6f493605b7af907f639a364912ee92c24598ddae44c3bc72d1c"
+      io.patched-php.patch.ref="7171342a9f14026653a34e1cf6029ca46217ee19" \
+      io.patched-php.patch.sha256="287a532b3cdab08e3bc51146bbd054960719a94506b1d8d4d8bc623408544ca8"
 
 # Bullseye packages have moved to Debian's signed archive.
 RUN sed -i 's|http://deb.debian.org|http://archive.debian.org|g' /etc/apt/sources.list \
@@ -132,7 +132,7 @@ RUN set -eux; \
 	; \
 	docker-php-source extract; \
 	cd /usr/src/php; \
-	echo '534478c973cef6f493605b7af907f639a364912ee92c24598ddae44c3bc72d1c  /usr/src/php-cve.patch' | sha256sum -c -; \
+	echo '287a532b3cdab08e3bc51146bbd054960719a94506b1d8d4d8bc623408544ca8  /usr/src/php-cve.patch' | sha256sum -c -; \
 	patch --batch --fuzz=0 -p1 < /usr/src/php-cve.patch; \
 # Extension helpers must also extract patched source.
 	tar -cJf /usr/src/php.tar.xz --exclude=php/.docker-extracted -C /usr/src php; \

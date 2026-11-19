@@ -9,8 +9,8 @@ ARG SOURCE_REVISION=unknown
 ARG BUILD_JOBS=2
 LABEL org.opencontainers.image.source="https://github.com/EffectiveSloth/patched-php" \
       org.opencontainers.image.revision="${SOURCE_REVISION}" \
-      io.patched-php.patch.ref="1d7dec178a094e6e75b229ce22754045f8c6070a" \
-      io.patched-php.patch.sha256="c85ad0fddcbff7f2318617eeaa54d271135463b5bf70a01228447e3ed78de96e"
+      io.patched-php.patch.ref="64a35bc319e15ab6a2670637bb125586d08537c1" \
+      io.patched-php.patch.sha256="e9b137f7a89fe8a524b93d77971ec1e5ef7eb997ffe7a1c62b6378e03d06b9e1"
 
 # dependencies required for running "phpize"
 # these get automatically installed and removed by "docker-php-ext-*" (unless they're already installed)
@@ -125,7 +125,7 @@ RUN set -eux; \
 	; \
 	docker-php-source extract; \
 	cd /usr/src/php; \
-	echo 'c85ad0fddcbff7f2318617eeaa54d271135463b5bf70a01228447e3ed78de96e  /usr/src/php-cve.patch' | sha256sum -c -; \
+	echo 'e9b137f7a89fe8a524b93d77971ec1e5ef7eb997ffe7a1c62b6378e03d06b9e1  /usr/src/php-cve.patch' | sha256sum -c -; \
 	patch --batch --fuzz=0 -p1 < /usr/src/php-cve.patch; \
 # Extension helpers must also extract patched source.
 	tar -cJf /usr/src/php.tar.xz --exclude=php/.docker-extracted -C /usr/src php; \

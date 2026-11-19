@@ -10,8 +10,10 @@
 
 Each tag also has a `<tag>-<git-commit>` tag.
 
-Official [Dockerfiles](https://github.com/docker-library/php) with PHP's
-CVE-2026-109618 / CVE-2026-109619 mitigation applied before compilation:
-[PHP 7.4 patch](https://github.com/php/php-src/commit/712e60f9edfd03f0960fc4fc3c2c375f42b90aa2),
-[PHP 8.0 patch](https://github.com/php/php-src/commit/82f8f31b16a035c1b67cc253e79f7cc288f4cc20),
-[PHP 8.1 patch](https://github.com/php/php-src/commit/1d7dec178a094e6e75b229ce22754045f8c6070a).
+Official [Dockerfiles](https://github.com/docker-library/php) with security
+backports from [Remi's PHP source fork](https://github.com/remicollet/php-src-security)
+applied before compilation, including the 19 November 2026 fixes from PHP 8.2.36.
+Pinned sources:
+[PHP 7.4](https://github.com/remicollet/php-src-security/tree/34a45b97de556bf436ed41b9ae2e10004973b339),
+[PHP 8.0](https://github.com/remicollet/php-src-security/tree/7171342a9f14026653a34e1cf6029ca46217ee19),
+[PHP 8.1](https://github.com/remicollet/php-src-security/tree/64a35bc319e15ab6a2670637bb125586d08537c1).
